@@ -1,0 +1,472 @@
+/* ============================================================
+   EDUCLIC — styles.css
+   Paleta: verde menta (#3ECFA4) + verde oscuro (#1A6B52)
+   Tipografía: Syne (títulos) + DM Sans (cuerpo)
+============================================================ */
+
+/* --- Variables globales --- */
+:root {
+  --mint:      #3ECFA4;
+  --mint-dark: #28B08A;
+  --green:     #1A6B52;
+  --green-deep:#0D3D30;
+  --bg:        #F0FAF6;
+  --surface:   #FFFFFF;
+  --text:      #112219;
+  --text-soft: #4A7A62;
+  --error:     #E05252;
+  --success:   #2DB87A;
+  --radius:    14px;
+  --shadow:    0 8px 32px rgba(30,100,70,.13);
+  --transition:0.28s cubic-bezier(.4,0,.2,1);
+}
+
+/* --- Reset base --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   SISTEMA DE VISTAS
+   Solo la vista con clase .active se muestra.
+   JS agrega/quita .active para navegar sin recargar.
+============================================================ */
+.view        { display: none; animation: fadeIn .4s ease; }
+.view.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   TOPBAR (barra superior de navegación)
+============================================================ */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background: var(--surface);
+  border-bottom: 2px solid var(--mint);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(62,207,164,.15);
+}
+
+.logo-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--green);
+  letter-spacing: -1px;
+}
+.logo-text.small { font-size: 1.3rem; }
+
+.nav-user {
+  font-weight: 600;
+  color: var(--mint-dark);
+  font-size: .95rem;
+}
+
+/* ============================================================
+   BOTONES
+============================================================ */
+.btn-primary {
+  display: inline-block;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--mint), var(--mint-dark));
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 4px 16px rgba(62,207,164,.35);
+  margin-top: 8px;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(62,207,164,.5);
+}
+.btn-primary:active { transform: scale(.97); }
+
+.btn-logout {
+  padding: 8px 18px;
+  background: transparent;
+  border: 2px solid var(--error);
+  color: var(--error);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition);
+}
+.btn-logout:hover { background: var(--error); color: #fff; }
+
+.btn-back {
+  padding: 8px 18px;
+  background: transparent;
+  border: 2px solid var(--mint);
+  color: var(--green);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition);
+}
+.btn-back:hover { background: var(--mint); color: #fff; }
+
+.btn-cat {
+  margin-top: 16px;
+  padding: 12px 24px;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  width: 100%;
+}
+.btn-cat:hover { background: var(--mint-dark); transform: translateY(-2px); }
+
+/* ============================================================
+   VISTA 1 — LOGIN
+============================================================ */
+.login-bg {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 20% 60%, rgba(62,207,164,.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(26,107,82,.2) 0%, transparent 55%),
+    var(--bg);
+}
+
+.login-card {
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 48px 40px 40px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow);
+  border: 1.5px solid rgba(62,207,164,.25);
+  animation: slideUp .6s cubic-bezier(.4,0,.2,1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.logo-wrap {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.logo-icon  { font-size: 2.8rem; display: block; margin-bottom: 8px; }
+.logo-sub   { color: var(--text-soft); font-size: .9rem; margin-top: 4px; }
+
+/* ============================================================
+   FORMULARIOS (Login + Pago)
+============================================================ */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.form-group label {
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.form-group input {
+  padding: 13px 16px;
+  border: 2px solid #D8EDE6;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--bg);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+.form-group input:focus {
+  border-color: var(--mint);
+  box-shadow: 0 0 0 4px rgba(62,207,164,.18);
+}
+
+.login-msg {
+  text-align: center;
+  font-weight: 600;
+  font-size: .95rem;
+  margin-top: 14px;
+  min-height: 22px;
+  transition: color .3s;
+}
+.login-msg.success { color: var(--success); }
+.login-msg.error   { color: var(--error); }
+.login-msg.blocked { color: var(--error); font-size: 1rem; }
+
+/* ============================================================
+   VISTA 2 — HOME
+============================================================ */
+.home-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  text-align: center;
+}
+.home-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--green-deep);
+  margin-bottom: 10px;
+}
+.home-subtitle {
+  color: var(--text-soft);
+  font-size: 1.1rem;
+  margin-bottom: 48px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+.category-card {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 40px 28px;
+  border: 2px solid transparent;
+  box-shadow: var(--shadow);
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+.category-card:hover {
+  border-color: var(--mint);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(62,207,164,.22);
+}
+.cat-icon { font-size: 3.5rem; display: block; margin-bottom: 16px; }
+.category-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  color: var(--green);
+  margin-bottom: 10px;
+}
+.category-card p { color: var(--text-soft); font-size: .95rem; line-height: 1.6; }
+
+/* ============================================================
+   VISTA 3 — LISTA DE CURSOS
+============================================================ */
+.courses-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--green-deep);
+  display: flex;
+  align-items: baseline; /* CLAVE */
+  gap: 0.4em;
+}
+
+
+.section-title .title-icon {
+  font-size: 1em;
+  line-height: 1;
+  display: inline-flex;
+}
+
+.section-title .title-text {
+  line-height: 1.2;
+}
+
+
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+/* Tarjeta de curso — creada dinámicamente por JS */
+.course-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 28px 22px;
+  border: 2px solid #D8EDE6;
+  box-shadow: 0 4px 16px rgba(30,100,70,.08);
+  cursor: pointer;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.course-card:hover {
+  border-color: var(--mint);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(62,207,164,.2);
+}
+.course-icon { font-size: 2.4rem; margin-bottom: 12px; display: block; }
+.course-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+.course-card p { color: var(--text-soft); font-size: .88rem; line-height: 1.5; }
+.course-price {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 14px;
+  background: rgba(62,207,164,.15);
+  color: var(--green);
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+/* ============================================================
+   VISTA 4 — DETALLE DEL CURSO
+============================================================ */
+.detail-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+.detail-desc {
+  color: var(--text-soft);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  margin-bottom: 32px;
+}
+.video-wrap {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 36px;
+  box-shadow: var(--shadow);
+}
+.video-wrap iframe { width: 100%; height: 100%; border: none; }
+
+.teacher-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 32px;
+  border: 2px solid #D8EDE6;
+  box-shadow: 0 4px 16px rgba(30,100,70,.07);
+}
+.teacher-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--mint);
+  flex-shrink: 0;
+}
+.teacher-info h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+.teacher-info p { color: var(--text-soft); font-size: .9rem; line-height: 1.6; }
+
+.enroll-btn { max-width: 320px; font-size: 1.1rem; padding: 16px; }
+
+/* ============================================================
+   VISTA 5 — PAGO
+============================================================ */
+.payment-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+.payment-course {
+  color: var(--mint-dark);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-top: 16px;
+  margin-bottom: 28px;
+  padding: 12px 18px;
+  background: rgba(62,207,164,0.12);
+  border-radius: 10px;
+}
+.payment-form-wrap {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: var(--shadow);
+  border: 1.5px solid rgba(62,207,164,.25);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.payment-result {
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: none; /* JS lo muestra cuando el pago es exitoso */
+}
+.payment-result.success {
+  display: block;
+  background: rgba(45,184,122,.15);
+  color: var(--success);
+  border: 2px solid var(--success);
+  animation: popIn .5s cubic-bezier(.4,0,.2,1);
+}
+.payment-result.error-pay {
+  display: block;
+  background: rgba(224,82,82,.1);
+  color: var(--error);
+  border: 2px solid var(--error);
+}
+
+@keyframes popIn {
+  from { transform: scale(.85); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* ============================================================
+   RESPONSIVE — móviles
+============================================================ */
+@media (max-width: 600px) {
+  .login-card { padding: 36px 24px; }
+  .home-title { font-size: 1.7rem; }
+  .section-title { font-size: 1.5rem; }
+  .topbar { padding: 14px 16px; }
+  .teacher-card { flex-direction: column; align-items: center; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+  .payment-form-wrap { padding: 24px; }
+}

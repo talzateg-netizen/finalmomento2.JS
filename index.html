@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDUCLIC - Plataforma Virtual de Cursos</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!--  viene un estilo desde google fonts - Syne - se usa para textos grandes / títulos 
+     - DM Sans - se usa para el texto normal del sitio (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============================================================
+       VISTA 1: LOGIN
+       Máximo 3 intentos — lógica en script.js
+  ============================================================ -->
+  <section id="view-login" class="view active">
+    <div class="login-bg">
+      <div class="login-card">
+        <div class="logo-wrap">
+          <span class="logo-icon">🎓</span>
+          <h1 class="logo-text">EDUCLIC</h1>
+          <p class="logo-sub">Aprende sin límites</p>
+        </div>
+
+        <!-- Inputs requeridos para el ingreso-->
+        <div class="form-group">
+          <label for="input-user">Usuario</label>
+          <input type="text" id="input-user" placeholder="ejm: Juan" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="input-pass">Contraseña</label>
+          <input type="password" id="input-pass" placeholder="••••••••" />
+        </div>
+
+        <!-- Botón de ingreso -->
+        <button id="btn-login" class="btn-primary">Ingresar</button>
+
+        <!-- Área de resultados con id único -->
+        <p id="login-message" class="login-msg"></p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       VISTA 2: HOME — Selección de categoría
+  ============================================================ -->
+  <section id="view-home" class="view">
+    <nav class="topbar">
+      <span class="logo-text small">EDUCLIC</span>
+      <!-- El nombre del usuario se inyecta aquí por JS -->
+      <span id="nav-username" class="nav-user"></span>
+      <button class="btn-logout" id="btn-logout">Salir</button>
+    </nav>
+
+    <div class="home-content">
+      <!-- .textContent del mensaje de bienvenida lo pone JS -->
+      <h2 id="home-welcome" class="home-title"></h2>
+      <p class="home-subtitle">¿Qué quieres aprender hoy?</p>
+
+      <div class="category-grid">
+        <!-- Tarjeta: Desarrollo de Software -->
+        <div class="category-card" id="card-dev" data-cat="dev">
+          <span class="cat-icon">💻</span>
+          <h3>Desarrollo de Software</h3>
+          <p>HTML, CSS, JavaScript, Java, MySQL y más.</p>
+          <button class="btn-cat" data-cat="dev">Explorar cursos</button>
+        </div>
+
+        <!-- Tarjeta: Diseño Gráfico -->
+        <div class="category-card" id="card-design" data-cat="design">
+          <span class="cat-icon">🎨</span>
+          <h3>Diseño Gráfico</h3>
+          <p>Photoshop, Illustrator, UX/UI y fundamentos.</p>
+          <button class="btn-cat" data-cat="design">Explorar cursos</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       VISTA 3: LISTA DE CURSOS por categoría
+  ============================================================ -->
+  <section id="view-courses" class="view">
+    <nav class="topbar">
+      <span class="logo-text small">EDUCLIC</span>
+      <button class="btn-back" data-target="view-home">← Volver</button>
+    </nav>
+
+    <div class="courses-content">
+      <!-- El título de la categoría se inyecta por JS -->
+      <h2 id="courses-title" class="section-title"></h2>
+      <!-- Los cursos se generan dinámicamente aquí con createElement -->
+      <div id="courses-grid" class="courses-grid"></div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       VISTA 4: DETALLE DEL CURSO
+  ============================================================ -->
+  <section id="view-detail" class="view">
+    <nav class="topbar">
+      <span class="logo-text small">EDUCLIC</span>
+      <button class="btn-back" id="back-from-detail">← Volver</button>
+    </nav>
+
+    <div class="detail-content">
+      <!-- Todos estos campos se llenan dinámicamente por JS -->
+      <h2 id="detail-title" class="section-title"></h2>
+      <p id="detail-desc" class="detail-desc"></p>
+
+      <!-- Video de YouTube (iframe) -->
+      <div class="video-wrap">
+        <iframe id="detail-video"
+          src=""
+          title="Video del curso"
+          frameborder="0"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <!-- Información del profesor -->
+      <div class="teacher-card">
+        <img id="teacher-img" src="" alt="Profesor" class="teacher-avatar" />
+        <div class="teacher-info">
+          <h3 id="teacher-name"></h3>
+          <p id="teacher-bio"></p>
+        </div>
+        
+      </div>
+
+      <!-- Botón de inscripción/pago -->
+      <button id="btn-enroll" class="btn-primary enroll-btn">
+        🛒 Inscribirme
+      </button>
+    </div>
+    ============================================================ 
+  </section>
+
+
+  <!-- ============================================================
+       VISTA 5: PASARELA DE PAGO
+  ============================================================ -->
+  <section id="view-payment" class="view">
+    <nav class="topbar">
+      <span class="logo-text small">EDUCLIC</span>
+      <button class="btn-back" id="back-from-payment">← Volver</button>
+    </nav>
+
+    <div class="payment-content">
+     <h2 class="section-title">
+       <span class="title-icon">💳</span>
+       <span class="title-text">Pago seguro</span>
+     </h2>
+      <!-- Nombre del curso seleccionado se muestra aquí -->
+      <p id="payment-course-name" class="payment-course"></p>
+
+      <div class="payment-form-wrap">
+        <!-- Formulario de pago con inputs requeridos -->
+        <div class="form-group">
+          <label for="pay-name">Nombre en la tarjeta</label>
+          <input type="text" id="pay-name" placeholder="Juan Pérez" />
+        </div>
+        <div class="form-group">
+          <label for="pay-card">Número de tarjeta</label>
+          <input type="text" id="pay-card" placeholder="1234 5678 9012 3456" maxlength="19" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pay-date">Fecha de vencimiento</label>
+            <input type="text" id="pay-date" placeholder="MM/AA" maxlength="5" />
+          </div>
+          <div class="form-group">
+            <label for="pay-cvv">CVV</label>
+            <input type="text" id="pay-cvv" placeholder="123" maxlength="3" />
+          </div>
+        </div>
+
+        <button id="btn-pay" class="btn-primary">Pagar ahora</button>
+
+        <!-- Área de resultado del pago -->
+        <div id="payment-result" class="payment-result"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
